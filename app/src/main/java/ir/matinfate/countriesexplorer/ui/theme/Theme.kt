@@ -12,22 +12,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
 
 private val DarkColorScheme = darkColorScheme(
-    primary = OceanPrimary,
-    onPrimary = OnOceanPrimary,
-    primaryContainer = OceanContainer,
-    onPrimaryContainer = OnOceanContainer,
-    secondary = OceanSecondary,
-    onSecondary = OnOceanSecondary,
-    background = AppBackgroundLight,
-    onBackground = TextPrimaryLight,
-    surface = AppSurfaceLight,
-    onSurface = TextPrimaryLight,
-    surfaceVariant = AppSurfaceVariantLight,
-    onSurfaceVariant = TextSecondaryLight,
-    outline = BorderLight,
-)
-
-private val LightColorScheme = lightColorScheme(
     primary = OceanPrimaryDark,
     onPrimary = OnOceanPrimaryDark,
     primaryContainer = OceanContainerDark,
@@ -41,7 +25,22 @@ private val LightColorScheme = lightColorScheme(
     surfaceVariant = AppSurfaceVariantDark,
     onSurfaceVariant = TextSecondaryDark,
     outline = BorderDark,
+)
 
+private val LightColorScheme = lightColorScheme(
+    primary = OceanPrimary,
+    onPrimary = OnOceanPrimary,
+    primaryContainer = OceanContainer,
+    onPrimaryContainer = OnOceanContainer,
+    secondary = OceanSecondary,
+    onSecondary = OnOceanSecondary,
+    background = AppBackgroundLight,
+    onBackground = TextPrimaryLight,
+    surface = AppSurfaceLight,
+    onSurface = TextPrimaryLight,
+    surfaceVariant = AppSurfaceVariantLight,
+    onSurfaceVariant = TextSecondaryLight,
+    outline = BorderLight,
 )
 
 @Composable
