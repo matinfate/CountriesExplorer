@@ -14,6 +14,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import ir.matinfate.countriesexplorer.ui.theme.CountriesExplorerTheme
 
 @Composable
 fun CountriesScreen() {
@@ -56,8 +57,18 @@ fun CountriesScreen() {
 }
 
 
-@Preview(showBackground = true)
+@Preview(showBackground = true, name = "Dark")
 @Composable
-fun CountriesScreenPreview() {
-    CountriesScreen()
+fun CountriesScreenDarkPreview() {
+    CountriesExplorerTheme(darkTheme = true) {
+        CountriesScreen()
+    }
+}
+
+@Preview(showBackground = true, name = "Light")
+@Composable
+fun CountriesScreenLightPreview() {
+    CountriesExplorerTheme(darkTheme = false) {
+        CountriesScreen()
+    }
 }
