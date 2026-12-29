@@ -5,10 +5,10 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.ui.Modifier
-import ir.matinfate.countriesexplorer.ui.theme.ColorTestSimple
+import ir.matinfate.countriesexplorer.screens.CountriesScreen
+import ir.matinfate.countriesexplorer.screens.CountryDetailScreen
 import ir.matinfate.countriesexplorer.ui.theme.CountriesExplorerTheme
 
 class MainActivity : ComponentActivity() {
@@ -18,7 +18,8 @@ class MainActivity : ComponentActivity() {
         setContent {
             CountriesExplorerTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    ColorTestSimple(modifier = Modifier.padding(innerPadding))
+                    CountriesScreen()
+//                    CountryDetailScreen()
                 }
             }
         }
