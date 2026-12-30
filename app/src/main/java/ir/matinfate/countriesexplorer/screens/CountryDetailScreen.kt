@@ -25,7 +25,9 @@ import coil3.compose.SubcomposeAsyncImage
 import ir.matinfate.countriesexplorer.ui.theme.CountriesExplorerTheme
 
 @Composable
-fun CountryDetailScreen() {
+fun CountryDetailScreen(
+    onBack: () -> Unit = {}
+) {
     val colors = MaterialTheme.colorScheme
 
     Column(
@@ -35,7 +37,7 @@ fun CountryDetailScreen() {
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
-        Button(onClick = {}) {
+        Button(onClick = onBack) {
             Icon(
                 imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                 contentDescription = "back icon"

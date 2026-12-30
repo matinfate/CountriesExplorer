@@ -1,6 +1,7 @@
 package ir.matinfate.countriesexplorer.screens
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -25,7 +26,9 @@ import coil3.compose.SubcomposeAsyncImage
 import ir.matinfate.countriesexplorer.ui.theme.CountriesExplorerTheme
 
 @Composable
-fun CountriesScreen() {
+fun CountriesScreen(
+    onClick: () -> Unit = {}
+) {
     val colors = MaterialTheme.colorScheme
 
     Column(
@@ -47,6 +50,7 @@ fun CountriesScreen() {
             modifier = Modifier
                 .fillMaxWidth()
                 .background(colors.surface)
+                .clickable{onClick()}
                 .padding(12.dp),
             horizontalArrangement = Arrangement.spacedBy(10.dp)
         ) {
@@ -81,6 +85,7 @@ fun CountriesScreen() {
             modifier = Modifier
                 .fillMaxWidth()
                 .background(colors.surface)
+                .clickable{onClick()}
                 .padding(12.dp),
             horizontalArrangement = Arrangement.spacedBy(10.dp)
         ) {
