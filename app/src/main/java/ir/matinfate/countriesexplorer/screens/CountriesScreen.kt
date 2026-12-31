@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.Clear
@@ -23,7 +22,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -46,11 +44,12 @@ fun CountriesScreen(
         "All",
         "Africa",
         "Americas",
+        "Antarctic",
+        "Antarctic Ocean",
         "Asia",
         "Europe",
         "Oceania",
-        "Antarctic",
-        "Antarctic Ocean"
+        "Polar",
     )
 
     var search by remember { mutableStateOf("") }
@@ -66,15 +65,14 @@ fun CountriesScreen(
     ) {
         Text("Countries", color = colors.onBackground)
 
-        Row(
+        Column(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalAlignment = Alignment.CenterVertically,
+            verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             OutlinedTextField(
                 value = search,
                 onValueChange = { search = it },
-                modifier = Modifier.weight(1f),
+                modifier = Modifier.fillMaxWidth(),
                 singleLine = true,
                 placeholder = { Text("Search") },
                 leadingIcon = {
@@ -95,7 +93,7 @@ fun CountriesScreen(
                 }
             )
 
-            Box(modifier = Modifier.width(128.dp)) {
+            Box(modifier = Modifier.fillMaxWidth()) {
                 OutlinedTextField(
                     value = selectedRegion,
                     onValueChange = {},
@@ -127,7 +125,8 @@ fun CountriesScreen(
                         )
                     }
                 }
-            }        }
+            }
+        }
 
         Row(
             modifier = Modifier
