@@ -10,14 +10,26 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ArrowDropDown
+import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.Error
-import androidx.compose.material3.Button
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
@@ -30,6 +42,20 @@ fun CountriesScreen(
     onClick: () -> Unit = {}
 ) {
     val colors = MaterialTheme.colorScheme
+    val regions = listOf(
+        "All",
+        "Africa",
+        "Americas",
+        "Asia",
+        "Europe",
+        "Oceania",
+        "Antarctic",
+        "Antarctic Ocean"
+    )
+
+    var search by remember { mutableStateOf("") }
+    var expanded by remember { mutableStateOf(false) }
+    var selectedRegion by remember { mutableStateOf("All") }
 
     Column(
         modifier = Modifier
@@ -40,17 +66,74 @@ fun CountriesScreen(
     ) {
         Text("Countries", color = colors.onBackground)
 
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Button(onClick = {}) { Text("All") }
-            Button(onClick = {}) { Text("Asia") }
-            Button(onClick = {}) { Text("Europe") }
-        }
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            OutlinedTextField(
+                value = search,
+                onValueChange = { search = it },
+                modifier = Modifier.weight(1f),
+                singleLine = true,
+                placeholder = { Text("Search") },
+                leadingIcon = {
+                    Icon(
+                        imageVector = Icons.Default.Search,
+                        contentDescription = "search"
+                    )
+                },
+                trailingIcon = {
+                    if (search.isNotEmpty()) {
+                        IconButton(onClick = { search = "" }) {
+                            Icon(
+                                imageVector = Icons.Default.Clear,
+                                contentDescription = "clear"
+                            )
+                        }
+                    }
+                }
+            )
+
+            Box(modifier = Modifier.width(128.dp)) {
+                OutlinedTextField(
+                    value = selectedRegion,
+                    onValueChange = {},
+                    readOnly = true,
+                    singleLine = true,
+                    modifier = Modifier.fillMaxWidth(),
+                    trailingIcon = {
+                        Icon(Icons.Default.ArrowDropDown, contentDescription = null)
+                    }
+                )
+
+                Box(
+                    modifier = Modifier
+                        .matchParentSize()
+                        .clickable { expanded = true }
+                )
+
+                DropdownMenu(
+                    expanded = expanded,
+                    onDismissRequest = { expanded = false }
+                ) {
+                    regions.forEach { region ->
+                        DropdownMenuItem(
+                            text = { Text(region) },
+                            onClick = {
+                                selectedRegion = region
+                                expanded = false
+                            }
+                        )
+                    }
+                }
+            }        }
 
         Row(
             modifier = Modifier
                 .fillMaxWidth()
                 .background(colors.surface)
-                .clickable{onClick()}
+                .clickable { onClick() }
                 .padding(12.dp),
             horizontalArrangement = Arrangement.spacedBy(10.dp)
         ) {
@@ -85,7 +168,7 @@ fun CountriesScreen(
             modifier = Modifier
                 .fillMaxWidth()
                 .background(colors.surface)
-                .clickable{onClick()}
+                .clickable { onClick() }
                 .padding(12.dp),
             horizontalArrangement = Arrangement.spacedBy(10.dp)
         ) {
