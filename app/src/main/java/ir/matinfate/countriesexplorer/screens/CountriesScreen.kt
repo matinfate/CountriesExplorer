@@ -9,8 +9,11 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.Clear
@@ -25,6 +28,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -34,6 +38,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import coil3.compose.SubcomposeAsyncImage
+import ir.matinfate.countriesexplorer.model.Country
+import ir.matinfate.countriesexplorer.network.RetrofitClient
 import ir.matinfate.countriesexplorer.ui.theme.CountriesExplorerTheme
 
 @Composable
@@ -56,6 +62,17 @@ fun CountriesScreen(
     var search by remember { mutableStateOf("") }
     var expanded by remember { mutableStateOf(false) }
     var selectedRegion by remember { mutableStateOf("All") }
+    var countries by remember { mutableStateOf(listOf<Country>()) }
+    var error by remember { mutableStateOf("") }
+
+    LaunchedEffect(Unit) {
+        try {
+            val api = RetrofitClient.api
+            countries = api.getCountries()
+        } catch (e: Exception) {
+            error = e.message.toString()
+        }
+    }
 
     Column(
         modifier = Modifier
@@ -129,88 +146,58 @@ fun CountriesScreen(
             }
         }
 
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .background(colors.surface)
-                .clickable { onClick() }
-                .padding(12.dp),
-            horizontalArrangement = Arrangement.spacedBy(10.dp)
-        ) {
-            SubcomposeAsyncImage(
-                modifier = Modifier.size(40.dp),
-                model = "https://flagcdn.com/w320/ir.png",
-                contentDescription = "flag of Iran",
-                loading = {
-                    Box(contentAlignment = Alignment.Center) {
-                        CircularProgressIndicator(
-                            modifier = Modifier.size(18.dp)
-                        )
-                    }
-                },
-                error = {
-                    Box(contentAlignment = Alignment.Center) {
-                        Icon(
-                            imageVector = Icons.Default.Error,
-                            contentDescription = "Error flag",
-                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
-                }
-            )
+        Spacer(modifier = Modifier.height(12.dp))
 
-            Column {
-                Text("Iran", color = colors.onSurface)
-                Text("Tehran", color = colors.onSurfaceVariant)
-            }
-
-            Spacer(modifier = Modifier.weight(1f))
-
-            Text("Asia",color = colors.onSurfaceVariant)
-
-        }
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .background(colors.surface)
-                .clickable { onClick() }
-                .padding(12.dp),
-            horizontalArrangement = Arrangement.spacedBy(10.dp)
-        ) {
-            SubcomposeAsyncImage(
-                modifier = Modifier.size(40.dp),
-                model = "https://flagcdn.com/w320/de.png",
-                contentDescription = "flag of Germany",
-                loading = {
-                    Box(contentAlignment = Alignment.Center) {
-                        CircularProgressIndicator(
-                            modifier = Modifier.size(18.dp)
+        if (error.isNotEmpty()) {
+            Text(error, color = colors.error)
+        } else {
+            LazyColumn {
+                items(countries) { country ->
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .background(colors.surface)
+                            .clickable { onClick() }
+                            .padding(12.dp),
+                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        SubcomposeAsyncImage(
+                            modifier = Modifier.size(40.dp),
+                            model = country.flags.png,
+                            contentDescription = country.name,
+                            loading = {
+                                Box(contentAlignment = Alignment.Center) {
+                                    CircularProgressIndicator(
+                                        modifier = Modifier.size(18.dp)
+                                    )
+                                }
+                            },
+                            error = {
+                                Box(contentAlignment = Alignment.Center) {
+                                    Icon(
+                                        imageVector = Icons.Default.Error,
+                                        contentDescription = "Error flag",
+                                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    )
+                                }
+                            }
                         )
-                    }
-                },
-                error = {
-                    Box(contentAlignment = Alignment.Center) {
-                        Icon(
-                            imageVector = Icons.Default.Error,
-                            contentDescription = "Error flag",
-                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
+
+                        Column {
+                            Text(country.name, color = colors.onSurface)
+                            Text(country.capital.orEmpty(), color = colors.onSurfaceVariant)
+                        }
+
+                        Spacer(modifier = Modifier.weight(1f))
+
+                        Text(country.region, color = colors.onSurfaceVariant)
                     }
                 }
-            )
-
-            Column {
-                Text("Germany", color = colors.onSurface)
-                Text("Berlin", color = colors.onSurfaceVariant)
             }
-
-            Spacer(modifier = Modifier.weight(1f))
-
-            Text("Europe",color = colors.onSurfaceVariant)
         }
     }
 }
-
 
 @Preview(showBackground = true, name = "Dark")
 @Composable
