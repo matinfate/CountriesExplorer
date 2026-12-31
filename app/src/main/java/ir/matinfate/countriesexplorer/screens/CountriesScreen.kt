@@ -35,6 +35,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import coil3.compose.SubcomposeAsyncImage
@@ -67,8 +68,7 @@ fun CountriesScreen(
 
     LaunchedEffect(Unit) {
         try {
-            val api = RetrofitClient.api
-            countries = api.getCountries()
+            countries = RetrofitClient.api.getCountries()
         } catch (e: Exception) {
             error = e.message.toString()
         }
@@ -184,14 +184,30 @@ fun CountriesScreen(
                             }
                         )
 
-                        Column {
-                            Text(country.name, color = colors.onSurface)
-                            Text(country.capital.orEmpty(), color = colors.onSurfaceVariant)
+                        Column (
+                            modifier = Modifier.weight(1f),
+                            verticalArrangement = Arrangement.spacedBy(2.dp)
+                        ){
+                            Text(
+                                country.name,
+                                color = colors.onSurface,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                            Text(
+                                country.capital.orEmpty(),
+                                color = colors.onSurfaceVariant,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
                         }
 
-                        Spacer(modifier = Modifier.weight(1f))
-
-                        Text(country.region, color = colors.onSurfaceVariant)
+                        Text(
+                            country.region,
+                            color = colors.onSurfaceVariant,
+                            maxLines = 1,
+                            softWrap = false,
+                        )
                     }
                 }
             }
