@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -162,6 +163,11 @@ fun CountriesScreen(
                 Text("Iran", color = colors.onSurface)
                 Text("Tehran", color = colors.onSurfaceVariant)
             }
+
+            Spacer(modifier = Modifier.weight(1f))
+
+            Text("Asia",color = colors.onSurfaceVariant)
+
         }
         Row(
             modifier = Modifier
@@ -197,6 +203,10 @@ fun CountriesScreen(
                 Text("Germany", color = colors.onSurface)
                 Text("Berlin", color = colors.onSurfaceVariant)
             }
+
+            Spacer(modifier = Modifier.weight(1f))
+
+            Text("Europe",color = colors.onSurfaceVariant)
         }
     }
 }
