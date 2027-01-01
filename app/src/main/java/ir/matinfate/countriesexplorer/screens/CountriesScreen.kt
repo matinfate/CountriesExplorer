@@ -19,6 +19,7 @@ import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.Error
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -65,12 +66,14 @@ fun CountriesScreen(
     var selectedRegion by remember { mutableStateOf("All") }
     var countries by remember { mutableStateOf(listOf<Country>()) }
     var error by remember { mutableStateOf("") }
+    var retry by remember { mutableStateOf(0) }
 
-    LaunchedEffect(Unit) {
+    LaunchedEffect(retry) {
         try {
+            error = ""
             countries = RetrofitClient.api.getCountries()
         } catch (e: Exception) {
-            error = e.message.toString()
+            error = "Connection error"
         }
     }
 
@@ -149,7 +152,25 @@ fun CountriesScreen(
         Spacer(modifier = Modifier.height(12.dp))
 
         if (error.isNotEmpty()) {
-            Text(error, color = colors.error)
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(colors.surface)
+                    .padding(16.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Icon(
+                    imageVector = Icons.Default.Error,
+                    contentDescription = null,
+                    tint = colors.error,
+                    modifier = Modifier.size(32.dp),
+                )
+                Text(text = error, color = colors.error)
+                Button(onClick = { retry += 1 }) {
+                    Text("Retry")
+                }
+            }
         } else {
             LazyColumn {
                 items(countries) { country ->
@@ -184,10 +205,10 @@ fun CountriesScreen(
                             }
                         )
 
-                        Column (
+                        Column(
                             modifier = Modifier.weight(1f),
                             verticalArrangement = Arrangement.spacedBy(2.dp)
-                        ){
+                        ) {
                             Text(
                                 country.name,
                                 color = colors.onSurface,
