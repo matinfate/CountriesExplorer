@@ -4,8 +4,10 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
@@ -42,27 +44,36 @@ fun CountryDetailScreen(
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
-        Button(onClick = onBack) {
-            Icon(
-                imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                contentDescription = "back icon"
-            )
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            Button(onClick = onBack) {
+                Icon(
+                    imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                    contentDescription = "back icon"
+                )
+            }
+            Text("Details", color = colors.onBackground)
         }
+
         Column(
             modifier = Modifier
                 .fillMaxWidth()
                 .background(colors.surface)
                 .padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(6.dp)
+            verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
             SubcomposeAsyncImage(
-                modifier = Modifier.size(40.dp),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(160.dp),
                 model = flag,
                 contentDescription = name,
                 loading = {
                     Box(contentAlignment = Alignment.Center) {
                         CircularProgressIndicator(
-                            modifier = Modifier.size(18.dp)
+                            modifier = Modifier.size(24.dp)
                         )
                     }
                 },
@@ -88,7 +99,13 @@ fun CountryDetailScreen(
 @Composable
 fun CountryDetailScreenDarkPreview() {
     CountriesExplorerTheme(darkTheme = true) {
-        CountryDetailScreen()
+        CountryDetailScreen(
+            name = "Iran",
+            capital = "Tehran",
+            region = "Asia",
+            population = 83992953,
+            flag = "https://flagcdn.com/w320/ir.png"
+        )
     }
 }
 
@@ -96,6 +113,12 @@ fun CountryDetailScreenDarkPreview() {
 @Composable
 fun CountryDetailScreenLightPreview() {
     CountriesExplorerTheme(darkTheme = false) {
-        CountryDetailScreen()
+        CountryDetailScreen(
+            name = "Iran",
+            capital = "Tehran",
+            region = "Asia",
+            population = 83992953,
+            flag = "https://flagcdn.com/w320/ir.png"
+        )
     }
 }
