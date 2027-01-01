@@ -26,7 +26,12 @@ import ir.matinfate.countriesexplorer.ui.theme.CountriesExplorerTheme
 
 @Composable
 fun CountryDetailScreen(
-    onBack: () -> Unit = {}
+    name: String = "",
+    capital: String = "",
+    region: String = "",
+    population: Long = 0,
+    flag: String = "",
+    onBack: () -> Unit = {},
 ) {
     val colors = MaterialTheme.colorScheme
 
@@ -52,8 +57,8 @@ fun CountryDetailScreen(
         ) {
             SubcomposeAsyncImage(
                 modifier = Modifier.size(40.dp),
-                model = "https://flagcdn.com/w320/ir.png",
-                contentDescription = "flag of Iran",
+                model = flag,
+                contentDescription = name,
                 loading = {
                     Box(contentAlignment = Alignment.Center) {
                         CircularProgressIndicator(
@@ -71,10 +76,10 @@ fun CountryDetailScreen(
                     }
                 }
             )
-            Text("Country: Iran", color = colors.onSurface)
-            Text("Capital: Tehran", color = colors.onSurfaceVariant)
-            Text("Region: Asia", color = colors.onSurfaceVariant)
-            Text("Population: 83992953", color = colors.onSurfaceVariant)
+            Text("Country: $name", color = colors.onSurface)
+            Text("Capital: $capital", color = colors.onSurfaceVariant)
+            Text("Region: $region", color = colors.onSurfaceVariant)
+            Text("Population: $population", color = colors.onSurfaceVariant)
         }
     }
 }

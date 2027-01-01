@@ -46,7 +46,7 @@ import ir.matinfate.countriesexplorer.ui.theme.CountriesExplorerTheme
 
 @Composable
 fun CountriesScreen(
-    onClick: () -> Unit = {}
+    onClick: (Country) -> Unit = {}
 ) {
     val colors = MaterialTheme.colorScheme
     val regions = listOf(
@@ -178,7 +178,7 @@ fun CountriesScreen(
                         modifier = Modifier
                             .fillMaxWidth()
                             .background(colors.surface)
-                            .clickable { onClick() }
+                            .clickable { onClick(country) }
                             .padding(12.dp),
                         horizontalArrangement = Arrangement.spacedBy(10.dp),
                         verticalAlignment = Alignment.CenterVertically,
